@@ -7,6 +7,10 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  vite: {
+    // Allow the Arena live-preview host (*.e2b.app) in dev; production is unaffected.
+    server: { allowedHosts: [".e2b.app"] },
+  },
   // Self-hosted Node.js (cPanel/Passenger): standalone Nitro server at .output/server/index.mjs.
   // Inside the Lovable build environment the wrapper still forces its own hosting preset.
   nitro: { preset: "node-server" },

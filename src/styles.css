@@ -239,6 +239,88 @@
   background-size: 40px 40px;
 }
 
+/* Golden hologram hero (spec §6: soft volumetric light, floating particles, controlled bloom).
+   All motion is transform/opacity only. The global reduced-motion block below
+   effectively freezes these animations for users who opt out. */
+.hologram-bob {
+  animation: hologram-bob 5.5s ease-in-out infinite;
+}
+@keyframes hologram-bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.012);
+  }
+}
+.hologram-glow {
+  animation: hologram-glow 5.5s ease-in-out infinite;
+}
+@keyframes hologram-glow {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.hologram-particle {
+  animation-name: hologram-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  opacity: 0;
+}
+@keyframes hologram-float {
+  0% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  82% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-48px);
+    opacity: 0;
+  }
+}
+.hologram-scan {
+  animation: hologram-scan 7s linear infinite;
+}
+@keyframes hologram-scan {
+  0% {
+    top: 7%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    top: 90%;
+    opacity: 0;
+  }
+}
+.hologram-ring {
+  animation: hologram-ring 2.8s ease-out infinite;
+}
+@keyframes hologram-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

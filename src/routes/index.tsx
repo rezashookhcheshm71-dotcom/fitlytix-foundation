@@ -3,21 +3,22 @@ import { Activity, ArrowLeft, ArrowUpLeft, Brain, Check, ClipboardCheck, Dna, Ga
 import { MarketingShell } from "@/components/layout/MarketingShell";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Bar, MockBadge, Panel, Pill, ProgressRing, Stat } from "@/components/domain/primitives";
+import { Bar, MockBadge, Panel, Pill, Stat } from "@/components/domain/primitives";
 import { DnaRadarChart, PerformanceTrendChart } from "@/components/domain/charts";
 import { SportIcon } from "@/components/domain/sport";
 import { SPORT_LIST } from "@/domain/sports";
 import { demoDNA, demoPerformance, demoRecovery } from "@/mock/athlete";
 import { demoPlans, formatIRR } from "@/mock/plans";
-import athleteHero from "@/assets/fitlytix-athlete-hero.jpg";
+import { HeroHologramVisual } from "@/components/landing/HologramHero";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "FitLytix — مربی‌گری هوشمند برای ورزشکاران جدی" },
-      { name: "description", content: "ارزیابی، Fitness DNA، برنامه شخصی و حلقه عملکرد در یک پلتفرم؛ برای کراس‌فیت، هایراکس، فانکشنال، بدنسازی و دویدن." },
-      { property: "og:title", content: "FitLytix — مربی‌گری هوشمند برای ورزشکاران جدی" },
-      { property: "og:description", content: "بدنت را بشناس. مسیرت را بساز. ارزیابی، Fitness DNA، برنامه شخصی و مربی‌گری تطبیقی در یک پلتفرم." },
+      { name: "description", content: "بدن خودت را بشناس؛ هوشمندانه‌تر پیشرفت کن. فیتیلیکس داده‌های بدن و عملکرد ورزشی تو را به تصمیم‌های هوشمند و مسیر پیشرفت تبدیل می‌کند." },
+      { property: "og:title", content: "FitLytix — بدن خودت را بشناس؛ هوشمندانه‌تر پیشرفت کن" },
+      { property: "og:description", content: "FitLytix داده‌های بدن و عملکرد ورزشی تو را به تصمیم‌های هوشمند و مسیر پیشرفت تبدیل می‌کند. Athletic Intelligence — Performance Lab" },
+      { property: "og:image", content: "/brand/hero-hologram.webp" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -45,30 +46,33 @@ const faqs = [
 function Landing() {
   return (
     <MarketingShell>
-      <section className="relative min-h-[calc(100svh-4rem)] overflow-hidden border-b border-border/60">
-        <img src={athleteHero} alt="ورزشکار کراس‌فیت در فضای تمرین" width={1600} height={1200} fetchPriority="high" className="absolute inset-0 size-full object-cover object-[37%_center]" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,oklch(0.12_0.006_260/5%)_0%,oklch(0.12_0.006_260/64%)_45%,oklch(0.12_0.006_260/98%)_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(0deg,var(--background)_0%,transparent_35%)]" />
-        <div className="grid-noise pointer-events-none absolute inset-0 opacity-25" />
-        <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-7xl items-center px-4 py-16 md:px-8">
+      {/* Hologram hero — spec §7: visual on the left, copy on the right (RTL: text first in DOM).
+          The <img> inside HeroHologramVisual is the static fallback; motion is CSS-only and
+          freezes under prefers-reduced-motion. Nothing here blocks first paint. */}
+      <section className="relative overflow-hidden border-b border-border/60">
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_22%_45%,oklch(0.72_0.19_45/13%),transparent_70%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_40%_50%_at_85%_10%,oklch(0.72_0.19_45/7%),transparent_70%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(0deg,var(--background)_0%,transparent_30%)]" />
+        <div aria-hidden className="grid-noise pointer-events-none absolute inset-0 opacity-20" />
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-4 py-16 md:px-8 md:py-20 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2 lg:gap-8">
           <div className="max-w-2xl animate-rise">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-background/55 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur-md">
-              <Activity className="size-3.5 text-primary" /> Intelligent Sports Coaching & Performance
+            <div dir="ltr" className="font-display mb-5 inline-flex items-center gap-2 rounded-full border border-[oklch(0.85_0.16_70/30%)] bg-[oklch(0.72_0.19_45/10%)] px-3.5 py-1.5 text-[11px] font-bold tracking-[0.22em] text-[oklch(0.85_0.16_70)] backdrop-blur-md">
+              <Activity className="size-3.5" /> ATHLETIC INTELLIGENCE — PERFORMANCE LAB
             </div>
-            <h1 className="text-4xl font-black leading-[1.2] md:text-6xl lg:text-7xl">بدنت را بشناس.<br /><span className="text-gradient-ember">مسیرت را بساز.</span></h1>
-            <p className="mt-6 max-w-xl text-base leading-8 text-foreground/75 md:text-lg">FitLytix پلتفرم هوشمند مربی‌گری و عملکرد است؛ جایی که ارزیابی، Fitness DNA، برنامه شخصی و داده هر تمرین، یک مسیر قابل اندازه‌گیری می‌سازند.</p>
+            <h1 className="text-4xl font-black leading-[1.25] md:text-5xl lg:text-[3.6rem]">بدن خودت را بشناس؛<br /><span className="text-gradient-ember">هوشمندانه‌تر پیشرفت کن.</span></h1>
+            <p className="mt-6 max-w-xl text-base leading-9 text-foreground/75 md:text-lg md:leading-9">فیتیلیکس داده‌های بدن و عملکرد ورزشی تو را به تصمیم‌های هوشمند و مسیر پیشرفت تبدیل می‌کند.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild variant="hero" size="xl"><Link to="/register">شروع ارزیابی <ArrowLeft /></Link></Button>
-              <Button asChild variant="glass" size="xl"><Link to="/login">ورود به FitLytix</Link></Button>
+              <Button asChild variant="hero" size="xl"><Link to="/register">شروع ارزیابی ورزشی <ArrowLeft /></Link></Button>
+              <Button asChild variant="glass" size="xl"><a href="#journey">آشنایی با فیتیلیکس</a></Button>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-foreground/60">
-              {["ارزیابی رشته‌محور", "برنامه تطبیقی", "AI + مربی انسانی"].map((x) => <span key={x} className="inline-flex items-center gap-1.5"><Check className="size-3.5 text-success" />{x}</span>)}
+              {["تحلیل آناتومیک و بیومکانیک حرکت", "داده سلامت و عملکرد در یک نگاه", "مسیر پیشرفت قابل اندازه‌گیری"].map((x) => <span key={x} className="inline-flex items-center gap-1.5"><Check className="size-3.5 text-success" />{x}</span>)}
+            </div>
+            <div dir="ltr" className="font-display mt-10 border-t border-border/60 pt-4 text-left text-[10px] font-bold tracking-[0.28em] text-muted-foreground/70">
+              FITLYTIX <span className="mx-1 text-primary/70">·</span> TRAIN SMARTER. PERFORM BETTER.
             </div>
           </div>
-          <div className="absolute bottom-6 left-4 hidden w-[360px] animate-rise rounded-lg border border-border bg-background/72 p-4 shadow-card backdrop-blur-xl lg:block [animation-delay:180ms]">
-            <div className="flex items-center justify-between"><div><div className="text-[10px] text-muted-foreground">TODAY'S READINESS</div><div className="num text-2xl font-bold">78 <span className="text-xs text-success">آماده</span></div></div><ProgressRing value={78} size={52} stroke={5} color="var(--success)"><span className="num text-xs font-bold">78</span></ProgressRing></div>
-            <div className="mt-3"><PerformanceTrendChart data={demoPerformance} height={74} /></div>
-          </div>
+          <HeroHologramVisual />
         </div>
       </section>
 
