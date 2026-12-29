@@ -3,8 +3,9 @@ import { Activity, ArrowLeft, ArrowUpLeft, Brain, Check, ClipboardCheck, Dna, Ga
 import { MarketingShell } from "@/components/layout/MarketingShell";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Bar, MockBadge, Panel, Pill, Stat } from "@/components/domain/primitives";
-import { DnaRadarChart, PerformanceTrendChart } from "@/components/domain/charts";
+import { MockBadge, Panel, Pill, Stat } from "@/components/domain/primitives";
+import { PerformanceTrendChart } from "@/components/domain/charts";
+import { FitnessDnaScan } from "@/components/landing/FitnessDnaScan";
 import { SportIcon } from "@/components/domain/sport";
 import { SPORT_LIST } from "@/domain/sports";
 import { demoDNA, demoPerformance, demoRecovery } from "@/mock/athlete";
@@ -95,9 +96,14 @@ function Landing() {
       </section>
 
       <section id="intelligence" className="scroll-mt-20 border-y border-border/60 bg-card/25 py-20 md:py-28">
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 md:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div><SectionIntro eyebrow="FITNESS DNA" title="یک تصویر زنده از ورزشکار" text="قدرت، توان، موتور، مهارت، تحرک، ریکاوری و استمرار در یک پروفایل چندبعدی. نه یک امتیاز تزئینی؛ ورودی مستقیم برنامه‌ریزی." /><div className="mt-7 space-y-4">{demoDNA.dimensions.slice(0, 4).map((d) => <div key={d.id}><div className="mb-1.5 flex justify-between text-xs"><span>{d.label} <span className="font-display text-muted-foreground">{d.labelEn}</span></span><span className="num font-bold">{d.score}</span></div><Bar value={d.score / 100} height={5} /></div>)}</div><Button asChild variant="outline" className="mt-8"><Link to="/athlete/fitness-dna">مشاهده Fitness DNA نمونه <ArrowLeft /></Link></Button></div>
-          <div className="relative mx-auto w-full max-w-xl"><div className="absolute inset-10 bg-primary/10 blur-3xl" /><Panel glass className="relative grid min-h-[430px] items-center rounded-lg md:grid-cols-[1fr_0.8fr]"><DnaRadarChart dimensions={demoDNA.dimensions} height={320} /><div className="space-y-3"><div><div className="text-xs text-muted-foreground">ARCHETYPE</div><div className="text-xl font-extrabold">{demoDNA.archetype}</div><div className="font-display text-sm text-primary">{demoDNA.archetypeEn}</div></div>{demoDNA.strengths.map((s) => <Pill key={s} color="var(--success)">{s}</Pill>)}<div className="pt-3 text-xs leading-6 text-muted-foreground">پروفایل نمایشی بر پایه داده ورزشکار کراس‌فیت</div></div></Panel></div>
+        <div className="mx-auto w-full max-w-7xl px-4 md:px-8">
+          <FitnessDnaScan
+            dimensions={demoDNA.dimensions}
+            archetype={demoDNA.archetype}
+            archetypeEn={demoDNA.archetypeEn}
+            strengths={demoDNA.strengths}
+            intro={<SectionIntro eyebrow="FITNESS DNA" title="یک تصویر زنده از ورزشکار" text="قدرت، توان، موتور، تحرک، ریکاوری و استمرار روی خودِ بدن اسکن می‌شوند — نه یک امتیاز تزئینی؛ ورودی مستقیم برنامه‌ریزی. روی هر بُعد حرکت کن تا نقطه آناتومیکش روی بدن روشن شود." />}
+          />
         </div>
       </section>
 
